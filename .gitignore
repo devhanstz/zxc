@@ -1,0 +1,5 @@
+node_modules/
+Hans_Session/
+.env
+allsettings.json*
+allsettings.broken-*

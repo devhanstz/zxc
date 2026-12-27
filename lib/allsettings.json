@@ -1,0 +1,55 @@
+{
+  "antilink": {},
+  "alwaysonline": {
+    "alwaysonline": true
+  },
+  "anticall": {
+    "anticall": true
+  },
+  "antidelete": {
+    "antidelete": true,
+    "action": [
+      "dm"
+    ],
+    "active": true
+  },
+  "antimention": {
+    "120363425011275337@g.us": {
+      "active": true,
+      "warns": {
+        "79977374597369@lid": 1,
+        "210969548562637@lid": 2,
+        "40871596658938@lid": 1,
+        "48520899911930@lid": 1
+      }
+    }
+  },
+  "autoreact": {
+    "autoreact": false
+  },
+  "autoread": {
+    "autoread": true
+  },
+  "autorecording": {
+    "autorecording": false
+  },
+  "autotyping": {
+    "autotyping": true
+  },
+  "autosticker": {
+    "autosticker": false
+  },
+  "chatbot": {
+    "chatbot": false
+  },
+  "autostatusreact": {
+    "autostatusreact": true
+  },
+  "autostatusview": {
+    "autostatusview": true
+  },
+  "bot": {
+    "prefix": "/",
+    "mode": "public"
+  }
+}

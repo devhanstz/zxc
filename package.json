@@ -1,0 +1,49 @@
+{
+  "name": "vortex-xmd",
+  "version": "12.0.0",
+  "description": "VORTEX-XMD",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "vortex",
+    "whatsapp-bot",
+    "bot"
+  ],
+  "author": "VortexXmd",
+  "license": "ISC",
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@google/generative-ai": "^0.9.0",
+    "@whiskeysockets/baileys": "7.2.4",
+    "acrcloud": "^1.4.0",
+    "awesome-phonenumber": "^6.8.0",
+    "axios": "^1.6.8",
+    "chalk": "^5.3.0",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "ffmpeg": "^0.0.4",
+    "file-type": "^19.0.0",
+    "fluent-ffmpeg": "^2.1.3",
+    "form-data": "^4.0.0",
+    "human-readable": "^0.2.1",
+    "jimp": "^1.6.0",
+    "jsqr": "^1.4.0",
+    "moment-timezone": "^0.5.45",
+    "node-cron": "^3.0.3",
+    "node-fetch": "^3.3.2",
+    "node-webpmux": "^3.2.0",
+    "pdfkit": "^0.15.0",
+    "pino": "^8.20.0",
+    "qrcode": "^1.5.3",
+    "remove.bg": "^1.3.0",
+    "tesseract.js": "^5.1.0",
+    "translate-google-api": "^1.0.4",
+    "uuid": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

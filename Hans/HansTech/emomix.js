@@ -1,0 +1,38 @@
+import { cmd } from '../../lib/commandRegistry.js';
+import config from '../../config.js';
+import fetch from 'node-fetch';
+import fs from 'fs';
+
+cmd({
+  pattern: "emomix",
+  alias: [],
+  desc: "Mix emojis",
+  category: "fun",
+  react: "😜",
+}, async (m, Matrix) => {
+  try {
+    const prefix = m.prefix;
+    const text = m.text || '';
+
+    let [emoji1, emoji2] = text.split('+');
+    if (!emoji1 || !emoji2) {
+      return m.reply(`Example: ${prefix}emomix 😅+🤔`);
+    }
+
+    const url = `https://tenor.googleapis.com/v2/featured?key=AIzaSyAyimkuYQYF_FXVALexPuGQctUWRURdCYQ&contentfilter=high&media_filter=png_transparent&component=proactive&collection=emoji_kitchen_v5&q=${encodeURIComponent(emoji1)}_${encodeURIComponent(emoji2)}`;
+    const response = await fetch(url);
+    const anu = await response.json();
+
+    if (!anu.results || anu.results.length === 0) {
+      return m.reply('No emoji mix found for the provided emojis.');
+    }
+
+    for (let res of anu.results) {
+      const encmedia = await Matrix.sendImageAsSticker(m.from, res.url, m, { packname: "", author: "HANS-MD", categories: res.tags });
+      await fs.unlinkSync(encmedia);
+    }
+  } catch (error) {
+    console.error('Error:', error);
+    m.reply('An error occurred while processing the command.');
+  }
+});

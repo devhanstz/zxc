@@ -1,0 +1,42 @@
+import { cmd } from '../../lib/commandRegistry.js';
+import config from '../../config.js';
+import { isOwnerMessage } from '../../lib/groupAdmin.js';
+
+cmd({
+  pattern: "join",
+  alias: [],
+  desc: "Join a group via link",
+  category: "owner",
+  react: "🚪",
+}, async (m, gss) => {
+  try {
+    const botNumber = await gss.decodeJid(gss.user.id);
+    const isCreator = isOwnerMessage(gss, m);
+    const text = m.text || '';
+    const args = text.split(' ');
+
+    if (!isCreator) return m.reply("*📛 THIS IS AN OWNER COMMAND*");
+
+    if (!text) throw '*Enter The Group Link!*';
+    if (!isUrl(args[0]) && !args[0].includes('whatsapp.com')) throw '*INVALID LINK!*';
+
+    m.reply('Please wait...');
+    const result = args[0].split('https://chat.whatsapp.com/')[1];
+
+    await gss.groupAcceptInvite(result)
+      .then((res) => m.reply(`*📛 SUCCESSFULLY JOINED THE GROUP. ${JSON.stringify(res)}`))
+      .catch((err) => m.reply(`*🚫 FAILED TO JOIN THE GROUP. ${JSON.stringify(err)}`));
+  } catch (error) {
+    console.error('Error:', error);
+    m.reply('An error occurred while processing the command.');
+  }
+});
+
+const isUrl = (string) => {
+  try {
+    new URL(string);
+    return true;
+  } catch (_) {
+    return false;
+  }
+};
