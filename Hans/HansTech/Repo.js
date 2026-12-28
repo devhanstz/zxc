@@ -13,13 +13,13 @@ cmd({
   react: "📦",
 }, async (m, sock) => {
   try {
-    const repoUrl = "https://api.github.com/repos/mrhanstz/HANS-XMD_V3";
+    const repoUrl = "https://api.github.com/repos/mrhanstz/VORTEX-XMD";
     const response = await fetch(repoUrl);
     const repoData = await response.json();
 
     const styles = [
       `
-╭━〔 *VORTEX-XMD_V2 REPO* 〕━⬣
+╭━〔 *VORTEX-XMD REPO* 〕━⬣
 ┃🔧║*Repo:* ${repoData.html_url}
 ┃⭐║*Stars:* ${repoData.stargazers_count}
 ┃🍴║*Forks:* ${repoData.forks_count}
@@ -30,7 +30,7 @@ cmd({
 
       `
 ═══❖*VORTEX-XMD_V3*═══
-═══════════════
+ ═══════════════════
 > ★║ GitHub Repo Info
 > ★║ Stars: ${repoData.stargazers_count}
 > ★║ Forks: ${repoData.forks_count}
@@ -42,7 +42,7 @@ cmd({
 
       `
 ╭───────────────◆
-│    *VORTEX-XMD_V2 GITHUB*
+│ *VORTEX-XMD GITHUB*
 ║───────────────◆
 │🔗 ${repoData.html_url}
 │⭐ Stars: ${repoData.stargazers_count}
